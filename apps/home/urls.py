@@ -1,10 +1,7 @@
 from django.urls import path
+from apps.home.views import main_page
 
-# Пример:
-# from . import views
-#
-# urlpatterns = [
-#     path('', views.ExampleListView.as_view(), name='example-list'),
-# ]
 
-urlpatterns = []
+urlpatterns = [
+    path("", main_page, name="home"),
+]

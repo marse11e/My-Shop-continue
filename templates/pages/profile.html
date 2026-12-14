@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль{% endblock %}
+{% block hero_class %}hero--slim{% endblock %}
+
+{% block hero %}
+<div class="profile-head">
+    <div class="avatar">{{ user.username|first|upper }}</div>
+    <div>
+        <h1>{{ user.get_full_name|default:user.username }}</h1>
+        <p>На сайте с {{ user.date_joined|date:"d.m.Y" }}</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <h2>Личные данные</h2>
+    <dl class="info">
+        <div><dt>Логин</dt><dd>{{ user.username }}</dd></div>
+        <div><dt>Имя</dt><dd>{{ user.first_name|default:"—" }}</dd></div>
+        <div><dt>Фамилия</dt><dd>{{ user.last_name|default:"—" }}</dd></div>
+        <div><dt>Email</dt><dd>{{ user.email|default:"—" }}</dd></div>
+    </dl>
+</div>
+{% endblock %}

@@ -1,10 +1,10 @@
 from django.urls import path
 
-# Пример:
-# from . import views
-#
-# urlpatterns = [
-#     path('', views.ExampleListView.as_view(), name='example-list'),
-# ]
+from apps.accounts import views
 
-urlpatterns = []
+urlpatterns = [
+    path("login/", views.login_view, name="login"),
+    path("register/", views.register_view, name="register"),
+    path("logout/", views.logout_view, name="logout"),
+    path("profile/", views.profile_view, name="profile"),
+]

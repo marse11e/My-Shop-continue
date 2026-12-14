@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+{% block hero_class %}hero--arcs{% endblock %}
+{% block hero_bg %}{% include 'partials/chrome_arcs.html' %}{% endblock %}
+
+{% block hero %}
+<h1 class="display">Одежда и обувь с кэшбэком без очередей</h1>
+<p class="lead">Выберите размер, оформите заказ онлайн и получите кэшбэк с каждой покупки.</p>
+<form class="search" action="{% url 'home' %}" method="get">
+    <div class="search-box"><input type="text" name="q" placeholder="Найти товар или бренд"></div>
+    <button class="btn" type="submit">Найти</button>
+</form>
+{% if categories %}
+<div class="chips">
+    <span class="label">Категории:</span>
+    {% for category in categories %}<a class="chip" href="#items">{{ category.name }}</a>{% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<h2 id="items">Товары</h2>
+{% if items %}
+<div class="grid">
+    {% for item in items %}
+    <article class="card">
+        {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.name }}">{% endif %}
+        <div class="card-body">
+            <div class="card-brand">{{ item.brand }}</div>
+            <div class="card-name">{{ item.name }}</div>
+            <span class="card-price">{{ item.price }} ₸</span>
+            {% if item.cashback %}<span class="cashback">+{{ item.cashback }}% кэшбэк</span>{% endif %}
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty">Товаров пока нет.</p>
+{% endif %}
+{% endblock %}

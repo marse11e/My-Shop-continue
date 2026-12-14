@@ -13,4 +13,5 @@ def main_page(request):
         "item_images": item_images
     }
 
-    return render(request, "", context=context)
+    return render(request, "pages/index.html", context=context)
+

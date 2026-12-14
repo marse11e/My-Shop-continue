@@ -1,0 +1,12 @@
+<form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    {% for field in form %}
+    <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<div class="errors">{{ field.errors|join:" " }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    <button class="btn btn--block" type="submit">{{ button }}</button>
+</form>
